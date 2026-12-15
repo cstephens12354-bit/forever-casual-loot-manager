@@ -1,0 +1,13 @@
+services:
+  forever-casual:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      APP_SECRET: ${APP_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DATABASE_PATH: /data/forever_casual.sqlite3
+    volumes:
+      - guild_data:/data
+volumes:
+  guild_data:
